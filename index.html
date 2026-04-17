@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OfferPilot</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles/chat.css" />
+</head>
+<body>
+<div id="auth-gate" class="auth-gate">
+  <div class="auth-backdrop auth-backdrop--one"></div>
+  <div class="auth-backdrop auth-backdrop--two"></div>
+  <div class="auth-backdrop auth-backdrop--three"></div>
+  <div class="auth-shell">
+    <div class="auth-shell__controls">
+      <button class="language-toggle language-toggle--auth" id="auth-language-toggle" type="button" onclick="toggleLanguage()">中文</button>
+    </div>
+    <div class="auth-hero">
+      <div class="auth-hero__logo-wrap">
+        <img class="brand-image brand-image--hero" src="assets/offerpilot-logo-mark.svg" alt="OfferPilot logo">
+      </div>
+      <h1 class="auth-hero__title">Run your internship search like a system</h1>
+      <p class="auth-hero__subtitle">Applications, contacts, follow-ups, and interview prep — one focused workspace built to move you toward offers.</p>
+    </div>
+
+    <div class="auth-card">
+    <div class="auth-panel auth-panel--form">
+      <div class="auth-card__brand">
+        <div class="auth-card__eyebrow">Secure access</div>
+        <h1 id="auth-card-title">Sign in to OfferPilot</h1>
+        <p id="auth-card-copy">Pick up your applications, contacts, follow-ups, and interview prep where you left off.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="auth-tab-login" type="button" onclick="switchAuthMode('login')">Sign In</button>
+        <button class="auth-tab" id="auth-tab-register" type="button" onclick="switchAuthMode('register')">Create Account</button>
+      </div>
+
+      <div id="auth-feedback" class="auth-feedback"></div>
+
+      <form id="auth-login-form" class="auth-form">
+        <label class="auth-field">
+          <span>Email</span>
+          <input id="auth-login-email" type="email" placeholder="you@school.edu" autocomplete="email" required>
+        </label>
+
+        <label class="auth-field">
+          <span>Password</span>
+          <input id="auth-login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        </label>
+
+        <div class="auth-inline-actions">
+          <span class="auth-inline-hint">Secure local account</span>
+          <button class="auth-link-btn" type="button" onclick="openResetPassword()">Forgot password?</button>
+        </div>
+
+        <button class="auth-submit" id="auth-login-submit" type="submit">Sign In</button>
+      </form>
+
+      <form id="auth-register-form" class="auth-form" hidden>
+        <label class="auth-field">
+          <span>Name</span>
+          <input id="auth-register-name" type="text" placeholder="Your full name" autocomplete="name" required>
+        </label>
+
+        <label class="auth-field">
+          <span>Email</span>
+          <input id="auth-register-email" type="email" placeholder="you@school.edu" autocomplete="email" required>
+        </label>
+
+        <label class="auth-field">
+          <span>Password</span>
+          <input id="auth-register-password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+        </label>
+
+        <label class="auth-field">
+          <span>Confirm Password</span>
+          <input id="auth-register-confirm" type="password" placeholder="Repeat password" autocomplete="new-password" required>
+        </label>
+
+        <button class="auth-submit" id="auth-register-submit" type="submit">Create Account</button>
+      </form>
+
+      <form id="auth-reset-form" class="auth-form" hidden>
+        <div class="auth-reset-copy">
+          <div class="auth-reset-title">Reset access</div>
+          <div class="auth-reset-subtitle">Request a reset code, then choose a new password.</div>
+        </div>
+
+        <label class="auth-field">
+          <span>Email</span>
+          <input id="auth-reset-email" type="email" placeholder="you@school.edu" autocomplete="email" required>
+        </label>
+
+        <div class="auth-reset-code-box" id="auth-reset-code-box" hidden>
+          <div class="auth-reset-code-box__label">Local demo reset code</div>
+          <div class="auth-reset-code-box__value" id="auth-reset-code-value">------</div>
+          <div class="auth-reset-code-box__hint" id="auth-reset-code-hint">Use this code below before it expires.</div>
+        </div>
+
+        <div id="auth-reset-step-two" hidden>
+          <label class="auth-field">
+            <span>Reset Code</span>
+            <input id="auth-reset-code" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code">
+          </label>
+
+          <label class="auth-field">
+            <span>New Password</span>
+            <input id="auth-reset-password" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+          </label>
+
+          <label class="auth-field">
+            <span>Confirm New Password</span>
+            <input id="auth-reset-confirm" type="password" placeholder="Repeat new password" autocomplete="new-password">
+          </label>
+        </div>
+
+        <div class="auth-reset-actions">
+          <button class="auth-submit auth-submit--secondary" id="auth-reset-request-submit" type="button" onclick="requestPasswordReset()">Send Reset Code</button>
+          <button class="auth-submit" id="auth-reset-submit" type="submit" hidden>Update Password</button>
+        </div>
+
+        <button class="auth-link-btn auth-link-btn--back" type="button" onclick="switchAuthMode('login')">Back to sign in</button>
+      </form>
+
+      <div class="auth-note">Private local mode for now. Your account and tracker data stay isolated on this device, with a clear path to cloud sync later.</div>
+    </div>
+
+    <div class="auth-panel auth-panel--visual">
+      <div class="auth-visual">
+        <div class="auth-visual__badge">Career command system</div>
+        <h2 class="auth-visual__title">See every opportunity, next action, and interview in one view.</h2>
+        <p class="auth-visual__copy">A focused workspace for pipeline tracking, relationship touchpoints, and the follow-ups that keep momentum high.</p>
+
+        <div class="auth-illustration">
+          <div class="auth-orbit auth-orbit--one"></div>
+          <div class="auth-orbit auth-orbit--two"></div>
+          <div class="auth-float-card auth-float-card--tasks">
+            <div class="mini-window">
+              <span class="mini-dot"></span>
+              <span class="mini-dot"></span>
+              <span class="mini-dot"></span>
+            </div>
+            <div class="task-line task-line--done"></div>
+            <div class="task-line"></div>
+            <div class="task-line task-line--short"></div>
+          </div>
+
+          <div class="auth-dashboard-card">
+            <div class="dashboard-ring">
+              <div class="dashboard-ring__inner">72%</div>
+            </div>
+            <div class="dashboard-bars">
+              <span class="dashboard-bar dashboard-bar--one"></span>
+              <span class="dashboard-bar dashboard-bar--two"></span>
+              <span class="dashboard-bar dashboard-bar--three"></span>
+              <span class="dashboard-bar dashboard-bar--four"></span>
+            </div>
+            <div class="dashboard-footer">
+              <div class="dashboard-pill">Pipeline</div>
+              <div class="dashboard-pill dashboard-pill--soft">Follow-ups</div>
+            </div>
+          </div>
+
+          <div class="auth-float-card auth-float-card--stats">
+            <div class="stats-chip">
+              <span class="stats-chip__label">Interviews</span>
+              <span class="stats-chip__value">06</span>
+            </div>
+            <div class="stats-chip stats-chip--violet">
+              <span class="stats-chip__label">Offers</span>
+              <span class="stats-chip__value">01</span>
+            </div>
+          </div>
+
+          <div class="auth-glow auth-glow--one"></div>
+          <div class="auth-glow auth-glow--two"></div>
+        </div>
+
+        <div class="auth-feature-strip">
+          <div class="auth-feature">
+            <span class="auth-feature__dot"></span>
+            Pipeline
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature__dot"></span>
+            Contacts
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature__dot"></span>
+            Follow-ups
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="logo">
+    <div class="logo-brand">
+      <div class="logo-brand__icon">
+        <img class="brand-image brand-image--header" src="assets/offerpilot-logo-mark.svg" alt="OfferPilot">
+      </div>
+      <div class="logo-brand__copy">
+        <span class="logo-brand__name">OfferPilot</span>
+        <span class="logo-brand__tag">Career OS</span>
+      </div>
+    </div>
+  </div>
+<div class="nav-center">
+  <button class="nav-btn active" data-view="home" onclick="switchView('home', event)">Home</button>
+  <button class="nav-btn" data-view="board" onclick="switchView('board', event)">Pipeline</button>
+  <button class="nav-btn" data-view="networking" onclick="switchView('networking', event)">Contacts</button>
+  <button class="nav-btn" data-view="settings" onclick="switchView('settings', event)">Insights</button>
+</div>
+
+  <div class="header-right">
+  <button class="header-pill language-toggle" id="header-language-toggle" type="button" onclick="toggleLanguage()">中文</button>
+  <button class="header-primary-action" onclick="openAppModal()">+ New Application</button>
+  <div class="header-account-wrap">
+    <button class="header-user" id="header-user" type="button" onclick="toggleAccountMenu(event)" hidden>
+      <span class="header-user__label">Account</span>
+      <strong id="header-user-name">User</strong>
+      <span class="header-user__meta" id="header-user-email">account@example.com</span>
+    </button>
+
+    <div class="account-menu-panel" id="account-menu-panel">
+      <div class="account-menu-summary">
+        <div class="account-menu-summary__label">Signed in as</div>
+        <div class="account-menu-summary__name" id="account-menu-name">User</div>
+        <div class="account-menu-summary__email" id="account-menu-email">account@example.com</div>
+      </div>
+      <div class="header-menu-divider"></div>
+      <button class="header-menu-item" type="button" onclick="switchAccount()">Switch Account</button>
+      <button class="header-menu-item header-menu-item--danger" type="button" onclick="logoutUser()">Sign Out</button>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span class="header-clock" id="live-clock">--:--</span>
+
+    <button class="header-pill" id="last-updated-btn" onclick="showLastUpdated()" title="Click for exact timestamp">
+      Updated —
+    </button>
+  </div>
+
+  <div class="header-menu-wrap">
+    <button class="header-pill" id="header-menu-btn" onclick="toggleHeaderMenu(event)" title="Open tools menu">
+      Menu
+    </button>
+
+    <div class="header-menu-panel" id="header-menu-panel">
+      <button class="header-menu-item" onclick="openMenuView('prep')">Prep Hub</button>
+      <button class="header-menu-item" onclick="openMenuView('time')">Focus Sessions</button>
+      <button class="header-menu-item" onclick="openMenuView('ideas')">Notes</button>
+      <div class="header-menu-divider"></div>
+      <button class="header-menu-item" onclick="exportData(); closeHeaderMenu()">Export Backup</button>
+      <button class="header-menu-item" onclick="toggleTheme(); closeHeaderMenu()">Toggle Theme</button>
+    </div>
+  </div>
+</div>
+</header>
+
+<main>
+<div id="view-home" class="view active">
+  <div class="page-intro">
+    <div>
+      <h2>Overview</h2>
+      <p>A clearer view of your pipeline, follow-ups, and the actions that matter most this week.</p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val" id="stat-applied">0</div>
+      <div class="stat-label">Total Applied</div>
+    </div>
+
+    <div class="stat-card" style="border-color: var(--warning)">
+      <div class="stat-val" style="color:var(--warning)" id="stat-interview">0</div>
+      <div class="stat-label">Screen / Interview (Ever)</div>
+      <div class="small-note">Reached Screen/OA or later. Pipeline columns still keep Screen and Interview separate.</div>
+    </div>
+
+    <div class="stat-card" style="border-color: var(--success)">
+      <div class="stat-val" style="color:var(--success)" id="stat-offer">0</div>
+      <div class="stat-label">Offers (Ever)</div>
+      <div class="small-note">Based on milestones (Offer reached).</div>
+    </div>
+
+    <div class="stat-card" style="border-color: var(--primary)">
+      <div class="stat-val" style="color:var(--primary)" id="stat-conv">0%</div>
+      <div class="stat-label">Resume Conversion (Screen+ / Applied)</div>
+      <div class="small-note">Reached Screen/OA or later / Total Applied.</div>
+    </div>
+
+    <div class="stat-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+        <div class="stat-val stat-goal-editable" style="font-size:1.4rem" id="stat-week" title="Click to edit weekly goal">0/10 <span class="edit-icon">✏️</span></div>
+        <div class="stat-label" style="margin-bottom:4px">This Week's Goal (Mon-Sun)</div>
+      </div>
+      <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="reminder-panel" id="insight-panel">
+    <div class="reminder-header">
+      <span>🧠 Weekly Direction</span>
+      <span class="reminder-count" id="insight-period">This Week</span>
+    </div>
+    <div class="small-note" id="insight-text">Loading insight...</div>
+  </div>
+
+  <div class="home-layout">
+    <div class="home-main">
+      <div class="reminder-panel" id="priority-panel">
+        <div class="reminder-header">
+          <span>🎯 Action Inbox</span>
+          <div class="panel-tools">
+            <button class="panel-add-btn" type="button" onclick="toggleHomeComposer('priority')">+ Add</button>
+            <span class="reminder-count" id="priority-count">0</span>
+          </div>
+        </div>
+        <div class="home-composer" id="priority-composer">
+          <div class="home-composer-grid">
+            <input id="priority-title-input" type="text" placeholder="Action title">
+            <input id="priority-subtitle-input" type="text" placeholder="Short context or next step">
+          </div>
+          <div class="home-composer-actions">
+            <button class="mini-btn" id="priority-save-btn" type="button" onclick="savePriorityManualItem()">Save</button>
+            <button class="mini-btn" type="button" onclick="toggleHomeComposer('priority', false)">Cancel</button>
+          </div>
+        </div>
+        <div id="priority-list"></div>
+      </div>
+    </div>
+    <div class="home-side">
+      <div class="reminder-panel" id="upcoming-panel">
+        <div class="reminder-header">
+          <span>🗓️ Upcoming Interviews</span>
+          <div class="panel-tools">
+            <button class="panel-add-btn" type="button" onclick="toggleHomeComposer('upcoming')">+ Add</button>
+            <span class="reminder-count" id="upcoming-count">0</span>
+          </div>
+        </div>
+        <div class="home-composer" id="upcoming-composer">
+          <div class="home-composer-grid home-composer-grid-upcoming">
+            <input id="upcoming-title-input" type="text" placeholder="Company or interview name">
+            <input id="upcoming-subtitle-input" type="text" placeholder="Role, round, or notes">
+            <input id="upcoming-date-input" type="date">
+          </div>
+          <div class="home-composer-actions">
+            <button class="mini-btn" id="upcoming-save-btn" type="button" onclick="saveUpcomingManualItem()">Save</button>
+            <button class="mini-btn" type="button" onclick="toggleHomeComposer('upcoming', false)">Cancel</button>
+          </div>
+        </div>
+        <div id="upcoming-list"></div>
+      </div>
+
+      <div class="reminder-panel">
+        <div class="reminder-header">
+          <span>⚡ Workflow Shortcuts</span>
+          <span class="reminder-count">Jump In</span>
+        </div>
+        <div class="shortcut-list">
+          <button class="shortcut-card" onclick="switchView('board')">
+            <span class="shortcut-title">Review active pipeline</span>
+            <span class="shortcut-copy">Move stages, clear reminders, and add new applications.</span>
+          </button>
+          <button class="shortcut-card" onclick="switchView('networking')">
+            <span class="shortcut-title">Follow up with contacts</span>
+            <span class="shortcut-copy">Open your networking list and keep relationships warm.</span>
+          </button>
+          <button class="shortcut-card" onclick="switchView('settings')">
+            <span class="shortcut-title">Check conversion insights</span>
+            <span class="shortcut-copy">Review trends, sources, and where your pipeline is slowing down.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="view-board" class="view">
+  <div class="page-intro">
+    <div>
+      <h2>Pipeline</h2>
+      <p>Manage applications, move stages, and stay on top of follow-ups.</p>
+    </div>
+  </div>
+
+  <div class="controls-row">
+    <div class="magic-input-wrapper">
+      <input type="text" id="magic-input" class="magic-input" placeholder="Quick Capture: 'TikTok Marketing Analyst applied today'...">
+      <button class="magic-btn" onclick="magicPaste()">Add</button>
+    </div>
+    <input type="text" id="filter-input" class="filter-input" placeholder="🔍 Filter (company/role/tags/reject/reject-stage/source/track)..." onkeyup="filterBoard(this.value)">
+    <button class="btn btn-ghost" onclick="openAppModal()">+ Add</button>
+  </div>
+
+  <div class="board-container">
+    <div class="board-col" data-status="Applied"><div class="col-header">Applied <span class="col-badge" id="c-Applied">0</span></div><div class="col-body" id="col-Applied"></div></div>
+    <div class="board-col" data-status="Screen"><div class="col-header">Screen/OA <span class="col-badge" id="c-Screen">0</span></div><div class="col-body" id="col-Screen"></div></div>
+    <div class="board-col" data-status="Interview"><div class="col-header">Interview 🔥 <span class="col-badge" id="c-Interview">0</span></div><div class="col-body" id="col-Interview"></div></div>
+    <div class="board-col" data-status="Offer"><div class="col-header">Offer 🎉 <span class="col-badge" id="c-Offer">0</span></div><div class="col-body" id="col-Offer"></div></div>
+    <div class="board-col" data-status="Reject"><div class="col-header">Reject <span class="col-badge" id="c-Reject">0</span></div><div class="col-body" id="col-Reject"></div></div>
+  </div>
+
+  <div class="reminder-panel" id="reminder-panel">
+    <div class="reminder-header">
+      <span>⚡ Auto Reminders</span>
+      <span class="reminder-count" id="reminder-count">0</span>
+    </div>
+    <div id="reminder-list"></div>
+    <div class="small-note" style="margin-top:10px">
+      Rules: Applied +14d → Follow-up • Interview +24h → Thank-you • Offer +48h → Offer follow-up
+    </div>
+  </div>
+</div>
+
+  <div id="view-prep" class="view simple-list">
+    <div style="text-align:center; margin-bottom:30px;">
+      <h2 style="margin-bottom:5px">📚 Prep Hub</h2>
+<p style="color:var(--text-sub)">Interview prep, weekly planning, and supporting materials in one place.</p>
+    </div>
+    <div id="prep-container"></div>
+  </div>
+
+  <div id="view-networking" class="view simple-list">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <h2>🤝 Contacts</h2>
+      <button class="btn btn-primary" onclick="openNetModal()">+ Add Contact</button>
+    </div>
+    <div id="net-container" class="net-grid"></div>
+  </div>
+
+  <div id="view-settings" class="view simple-list">
+    <div style="text-align:center; margin-bottom:24px;">
+    <h2 style="margin-bottom:6px">📊 Insights</h2>
+    <p style="color:var(--text-sub)">Track what is working, where the pipeline is slowing down, and how your search is improving.</p>
+  </div>
+
+    <div class="reminder-panel" id="compare-panel">
+      <div class="reminder-header">
+        <div style="display:flex; align-items:center; gap:8px">
+          <span class="viz-tag viz-green">COMPARE</span>
+          <span>📈 Data Comparison View</span>
+        </div>
+        <span class="reminder-count" id="compare-period">This Week vs Last Week</span>
+      </div>
+      <div class="compare-grid" id="compare-grid"></div>
+    </div>
+
+    <div class="prep-card">
+      <h3>🧠 Resume Keyword Bank (for JD gap analysis)</h3>
+      <p style="color:var(--text-sub); margin-top:6px">
+        Paste your resume skill keywords here, separated by commas (for example: SQL, Python, A/B test, ETL, Looker, Tableau...)
+      </p>
+      <textarea id="cfg-resume-keywords" placeholder="SQL, Python, Pandas, ETL, Looker, Tableau, A/B test, Attribution, Experimentation..."></textarea>
+      <div style="display:flex; justify-content:flex-end; margin-top:10px">
+        <button class="btn btn-primary" onclick="saveResumeKeywordConfig()">Save</button>
+      </div>
+      <div class="small-note">JD match: extract keywords from the job description, compare them with your resume keywords here, and surface the gaps.</div>
+    </div>
+
+    <div class="prep-card">
+      <h3>🎯 Track A/B (Data vs Product) Summary</h3>
+      <p style="color:var(--text-sub); margin-top:6px">
+        Choose a track for each application: A = Data, B = Product. This automatically shows which track is generating more interviews over time.
+      </p>
+      <div class="ab-grid" id="track-summary"></div>
+    </div>
+
+    <div class="prep-card">
+      <h3>📮 Source Performance</h3>
+      <p style="color:var(--text-sub); margin-top:6px">Interview = reached the interview stage at least once, even if later rejected.</p>
+      <div id="source-performance"></div>
+    </div>
+
+    <div class="prep-card">
+      <h3>📊 Interview Funnel (Conversion + Avg Time)</h3>
+      <p style="color:var(--text-sub); margin-top:6px">Screen → Interview → Offer conversion rate plus average time to progress.</p>
+      <div id="funnel-metrics"></div>
+    </div>
+
+    <div class="prep-card">
+      <h3>📊 Pipeline Health (time to OA/interview/offer + current bottlenecks)</h3>
+      <p style="color:var(--text-sub); margin-top:6px">Based on milestones (first reached time) plus time spent in the current stage.</p>
+      <div id="pipeline-health"></div>
+      <div class="small-note">Tip: you can manually check or uncheck milestones inside each application to avoid incorrect Screen labels.</div>
+    </div>
+
+    <div class="prep-card">
+      <h3>🧪 Resume A/B Test Summary</h3>
+      <p style="color:var(--text-sub); margin-top:6px">
+        Pick “Resume Version” for each application (A/B/Other). We’ll automatically calculate performance by version, including historical interviews.
+      </p>
+      <div class="ab-grid" id="ab-summary"></div>
+      <div class="divider"></div>
+      <div class="small-note">
+        Tips: if A has higher Interview rate but lower Offer rate, your resume may be overselling or mismatching role fit.
+      </div>
+    </div>
+
+    <div class="prep-card">
+      <h3>💾 Data Control</h3>
+      <p style="color:var(--text-sub)">Export your data regularly to be safe.</p>
+      <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="exportData()">Export JSON</button>
+        <input type="file" id="import-file" hidden onchange="importData(this)">
+        <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()">Import JSON</button>
+        <button class="btn btn-ghost" onclick="googleDriveSync()">Google Drive Sync (Beta)</button>
+        <button class="btn btn-danger" onclick="clearData()">Reset All (Load Defaults)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-time" class="view simple-list">
+    <div style="text-align:center; margin-bottom:18px;">
+      <h2 style="margin-bottom:6px">⏱ Focus Sessions</h2>
+<p style="color:var(--text-sub)">Track focused work, prep time, and output tied to your search.</p>
+    </div>
+
+    <div class="time-wrap">
+      <div class="time-card">
+        <div class="time-title">Timer Control</div>
+        <div class="time-sub">Use stopwatch and pomodoro modes together. Sessions are recorded automatically and can be edited anytime.</div>
+
+        <div class="mode-tabs">
+          <button class="mode-btn active" id="mode-stopwatch-btn" onclick="switchTimerMode('stopwatch')">Stopwatch</button>
+          <button class="mode-btn" id="mode-pomo-btn" onclick="switchTimerMode('pomodoro')">Pomodoro</button>
+        </div>
+
+        <div id="stopwatch-panel">
+          <div class="time-grid">
+            <div>
+              <label>Activity</label>
+              <select id="timer-activity">
+                <option value="Apply">Apply</option>
+                <option value="Resume Edit">Resume Edit</option>
+                <option value="Networking">Networking</option>
+                <option value="Interview Prep">Interview Prep</option>
+                <option value="Break">Break</option>
+              </select>
+            </div>
+            <div>
+              <label>Tag</label>
+              <select id="timer-tag">
+                <option value="Deep Work">Deep Work</option>
+                <option value="Admin">Admin</option>
+                <option value="Learn">Learn</option>
+                <option value="Interview Prep">Interview Prep</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label>Related App</label>
+              <select id="timer-app"></select>
+            </div>
+            <div>
+              <label>Session Date (YYYY-MM-DD)</label>
+              <input type="date" id="timer-date">
+            </div>
+            <div>
+              <label>Output</label>
+              <input type="text" id="timer-output" placeholder="e.g. Applied 3 roles">
+            </div>
+            <div>
+              <label>Status</label>
+              <div class="time-kpi">
+                <span id="timer-status">Idle</span>
+                <span id="timer-elapsed">00:00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="time-actions">
+            <button class="btn btn-primary" onclick="timerStart()">Start</button>
+            <button class="btn btn-ghost" onclick="timerBreak()">Break</button>
+            <button class="btn btn-ghost" onclick="timerResume()">Resume</button>
+            <button class="btn btn-danger" onclick="timerStop()">Stop</button>
+          </div>
+
+          <div class="small-note" style="margin-top:8px">
+            Tip: choose an application to track the start, end, and break time for each submission or resume edit session.
+          </div>
+        </div>
+
+        <div id="pomodoro-panel" style="display:none">
+          <div class="time-grid">
+            <div>
+              <label>Focus (min)</label>
+              <input type="number" id="pomo-work" min="10" max="120" value="25">
+            </div>
+            <div>
+              <label>Break (min)</label>
+              <input type="number" id="pomo-break" min="3" max="30" value="5">
+            </div>
+            <div>
+              <label>Cycles</label>
+              <input type="number" id="pomo-cycles" min="1" max="12" value="4">
+            </div>
+            <div>
+              <label>Tag</label>
+              <select id="pomo-tag">
+                <option value="Deep Work">Deep Work</option>
+                <option value="Admin">Admin</option>
+                <option value="Learn">Learn</option>
+                <option value="Interview Prep">Interview Prep</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label>Output</label>
+              <input type="text" id="pomo-output" placeholder="e.g. Mock interview 1">
+            </div>
+            <div>
+              <label>Status</label>
+              <div class="time-kpi">
+                <span id="pomo-status">Idle</span>
+                <span id="pomo-remaining">25:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="time-actions">
+            <button class="btn btn-primary" onclick="pomoStart()">Start</button>
+            <button class="btn btn-ghost" onclick="pomoPause()">Pause</button>
+            <button class="btn btn-ghost" onclick="pomoSkip()">Skip</button>
+            <button class="btn btn-danger" onclick="pomoStop()">Stop</button>
+          </div>
+
+          <div class="small-note" style="margin-top:8px">
+            Pomodoro automatically switches between Focus and Break and saves the session into your time data.
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <div style="font-weight:900">Time Analytics</div>
+            <div class="small-note">Click a point on the chart to see detailed session data.</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <div class="chart-tabs">
+              <button class="chart-btn active" id="chart-btn-pie" onclick="setChartType('pie')">Pie</button>
+              <button class="chart-btn" id="chart-btn-hist" onclick="setChartType('hist')">Histogram</button>
+              <button class="chart-btn" id="chart-btn-line" onclick="setChartType('line')">Line</button>
+            </div>
+            <div class="chart-tabs">
+              <button class="chart-btn active" id="group-activity" onclick="setPieGroup('activity')">Activity</button>
+              <button class="chart-btn" id="group-tag" onclick="setPieGroup('tag')">Tag</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-grid" style="margin-bottom:10px">
+          <div>
+            <label>From</label>
+            <input type="date" id="time-start-date">
+          </div>
+          <div>
+            <label>To</label>
+            <input type="date" id="time-end-date">
+          </div>
+        </div>
+
+        <div class="chart-box" id="time-chart"></div>
+        <div class="chart-legend" id="time-legend"></div>
+        <div class="chart-detail" id="time-chart-detail">Click a bar/point to see details.</div>
+      </div>
+    </div>
+
+    <div class="time-card" style="margin-top:18px">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <div class="time-title">Sessions (Editable)</div>
+          <div class="time-sub">You can edit the date and start/end time at any time, and the stats will update automatically.</div>
+        </div>
+        <button class="btn btn-ghost" style="height:40px" onclick="mergeShortSessions()">Merge &lt; 3m</button>
+      </div>
+
+      <div class="session-filter">
+        <div class="filter-tabs">
+          <button class="filter-btn active" id="filter-btn-day" onclick="setSessionFilterMode('day')">Day</button>
+          <button class="filter-btn" id="filter-btn-week" onclick="setSessionFilterMode('week')">Week</button>
+          <button class="filter-btn" id="filter-btn-month" onclick="setSessionFilterMode('month')">Month</button>
+          <button class="filter-btn" id="filter-btn-year" onclick="setSessionFilterMode('year')">Year</button>
+          <button class="filter-btn" id="filter-btn-all" onclick="setSessionFilterMode('all')">All</button>
+        </div>
+        <div class="filter-inputs">
+          <div id="filter-day-box">
+            <label>Date</label>
+            <input type="date" id="session-day">
+          </div>
+          <div id="filter-week-box" style="display:none">
+            <label>Week</label>
+            <input type="week" id="session-week">
+          </div>
+          <div id="filter-month-box" style="display:none">
+            <label>Month</label>
+            <input type="month" id="session-month">
+          </div>
+          <div id="filter-year-box" style="display:none">
+            <label>Year</label>
+            <input type="number" id="session-year" min="2000" max="2100" step="1">
+          </div>
+          <div>
+            <label>Sort</label>
+            <select id="session-sort">
+              <option value="time-asc">Time ↑</option>
+              <option value="time-desc">Time ↓</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="time-sessions"></div>
+    </div>
+
+    <div class="time-card" style="margin-top:18px">
+      <div class="time-title">Quick Report</div>
+      <div class="time-sub">Generate a daily or weekly report in one click, including focus time, longest streak, top activities, and outputs.</div>
+      <div class="time-actions">
+        <button class="btn btn-primary" onclick="generateReport('today')">Generate Today</button>
+        <button class="btn btn-ghost" onclick="generateReport('week')">Generate This Week</button>
+        <button class="btn btn-ghost" onclick="copyReport()">Copy</button>
+      </div>
+      <textarea id="report-output" class="report-box" placeholder="Report will appear here..." readonly></textarea>
+    </div>
+  </div>
+
+  <div id="view-ideas" class="view simple-list">
+    <div style="text-align:center; margin-bottom:18px;">
+      <h2 style="margin-bottom:6px">📝 Notes</h2>
+<p style="color:var(--text-sub)">Capture ideas, reflections, and next actions in one place.</p>
+    </div>
+
+    <div class="prep-card">
+      <h3>➕ Add / Edit Idea</h3>
+      <input type="hidden" id="idea-id">
+      <div class="idea-form">
+        <div>
+          <label>Date</label>
+          <input type="date" id="idea-date">
+        </div>
+        <div>
+          <label>Tag</label>
+          <select id="idea-tag"></select>
+          <div style="display:flex; gap:6px; margin-top:6px">
+            <input type="text" id="idea-tag-new" placeholder="New tag">
+            <button class="btn-3d btn-3d-primary" onclick="addIdeaTag()">Add Tag</button>
+          </div>
+        </div>
+        <div>
+          <label>Title</label>
+          <input type="text" id="idea-title" placeholder="One-line title">
+        </div>
+        <div>
+          <label>Summary</label>
+          <input type="text" id="idea-summary" placeholder="Short summary">
+        </div>
+        <textarea id="idea-content" placeholder="Detailed notes, reflection, or thinking..."></textarea>
+        <textarea id="idea-review" placeholder="Review / learnings"></textarea>
+        <textarea id="idea-next" placeholder="Next step / action items"></textarea>
+        <div class="idea-actions">
+          <button class="btn btn-primary" onclick="saveIdea()">Save</button>
+          <button class="btn btn-ghost" onclick="clearIdeaForm()">Clear</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div style="font-weight:800">Tags</div>
+        <div class="tag-list" id="idea-tag-list"></div>
+      </div>
+    </div>
+
+    <div class="prep-card">
+      <h3>📚 Idea List</h3>
+      <div class="idea-toolbar">
+        <input id="idea-search" class="idea-filter-input" placeholder="🔎 Search (title/summary/content)..." oninput="onIdeaFilterChange()">
+        <select id="idea-filter-tag" class="idea-filter-select" onchange="onIdeaFilterChange()"></select>
+        <select id="idea-filter-status" class="idea-filter-select" onchange="onIdeaFilterChange()">
+          <option value="active">Active</option>
+          <option value="done">Completed</option>
+          <option value="archived">Archived</option>
+          <option value="all">All</option>
+        </select>
+        <select id="idea-sort" class="idea-filter-select" onchange="onIdeaFilterChange()">
+          <option value="date-desc">Newest</option>
+          <option value="date-asc">Oldest</option>
+          <option value="title-asc">Title A→Z</option>
+        </select>
+        <button class="btn btn-ghost" style="height:38px" onclick="clearIdeaFilters()">Clear</button>
+      </div>
+      <div id="idea-list" class="idea-list"></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="modal-app">
+  <div class="modal">
+    <h3 style="margin-bottom:20px" id="app-modal-title">Application</h3>
+    <input type="hidden" id="app-id">
+
+    <div class="form-grid">
+      <div class="form-group"><label>Company *</label><input id="app-co" placeholder="e.g. Google"></div>
+      <div class="form-group"><label>Role Title *</label><input id="app-role" placeholder="e.g. Data Analyst"></div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <select id="app-status" onchange="syncRejectUI()">
+          <option value="Applied">Applied</option>
+          <option value="Screen">Screen/OA</option>
+          <option value="Interview">Interview</option>
+          <option value="Offer">Offer</option>
+          <option value="Reject">Reject</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>🎯 Track (A/B): Data / Product</label>
+        <select id="app-track">
+          <option value="A-Data">A - Data</option>
+          <option value="B-Product">B - Product</option>
+        </select>
+        <div class="hint-text">Used for track performance reporting (Data vs Product).</div>
+      </div>
+
+      <div class="form-group">
+        <label>📮 Source</label>
+        <select id="app-source">
+          <option value="Company Site">Company Site</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Referral">Referral</option>
+          <option value="Handshake">Handshake</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>🧾 Resume Version (A/B Test)</label>
+        <select id="app-resume">
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="Other">Other</option>
+        </select>
+        <div class="hint-text">Which resume did you submit for THIS application?</div>
+      </div>
+
+      <div class="form-group">
+        <label>📅 Date Applied (Fixed)</label>
+        <input type="date" id="app-applied-date">
+        <div class="hint-text">When you sent the app.</div>
+      </div>
+      <div class="form-group">
+        <label>⚡️ Current Stage Date</label>
+        <input type="date" id="app-date">
+        <div class="hint-text">Next Interview / Offer / key milestone date.</div>
+      </div>
+
+      <div class="form-group">
+        <label>🎯 Interview Round</label>
+        <input type="number" id="app-interview-round" min="0" max="9" step="1" placeholder="e.g. 1, 2, 3">
+        <div class="hint-text">Only used when the application is in interview flow.</div>
+      </div>
+
+      <div class="form-group full" id="grp-interview-result">
+        <label>🎤 Interview Result</label>
+        <select id="app-interview-result">
+          <option value="pending">Pending / In progress</option>
+          <option value="pass">Passed / Next step</option>
+          <option value="fail">Failed → Move to Reject</option>
+        </select>
+        <div class="hint-text">If you choose “Failed”, we auto move it to Reject and set Reject Stage = Interview.</div>
+      </div>
+
+      <div class="form-group full"><label>Job Link</label><input id="app-link" placeholder="https://..."></div>
+      <div class="form-group full"><label>Next Step / To-Do</label><input id="app-next" placeholder="e.g. Send thank you email"></div>
+
+      <div class="form-group full">
+        <label>🏷️ Tags (comma separated)</label>
+        <input id="app-tags" placeholder="e.g. Visa, Remote, NYC, Referral, Dream, OA, StartUp">
+        <div class="hint-text">Used for filtering + quick scanning.</div>
+      </div>
+
+      <div class="form-group full" id="grp-reject-stage">
+        <label>🚫 Reject Stage (optional)</label>
+        <select id="app-reject-stage">
+          <option value="">—</option>
+          <option value="Screen">Rejected after: Screen/OA</option>
+          <option value="Interview">Rejected after: Interview</option>
+          <option value="Offer">Rejected after: Offer</option>
+        </select>
+        <div class="hint-text">Use this to distinguish resume-stage rejections from interview-stage rejections. If left blank, milestones will be used to infer the stage.</div>
+      </div>
+
+      <div class="form-group full" id="grp-reject-reason">
+        <label>🧱 Rejection Reason (optional)</label>
+        <input id="app-reject-reason" placeholder="e.g. headcount, role fit, need US citizen, no feedback, OA fail...">
+        <div class="hint-text">Write what you know (or your best guess). Helps post-mortems.</div>
+      </div>
+
+      <div class="form-group full">
+        <label>✅ Milestones (Editable)</label>
+        <div class="ms-wrap">
+          <div class="ms-row">
+            <input type="checkbox" id="ms-screen-cb" onchange="syncMilestoneInputs()">
+            <div class="ms-label">Screen/OA</div>
+            <input type="date" id="ms-screen-date">
+          </div>
+          <div class="ms-row">
+            <input type="checkbox" id="ms-interview-cb" onchange="syncMilestoneInputs()">
+            <div class="ms-label">Interview</div>
+            <input type="date" id="ms-interview-date">
+          </div>
+          <div class="ms-row">
+            <input type="checkbox" id="ms-offer-cb" onchange="syncMilestoneInputs()">
+            <div class="ms-label">Offer</div>
+            <input type="date" id="ms-offer-date">
+          </div>
+        </div>
+        <div class="hint-text">Check the stages you actually reached to avoid incorrect Screen labels.</div>
+      </div>
+
+      <div class="form-group full">
+        <label>Job Description / Notes</label>
+        <textarea id="app-desc" placeholder="Paste JD here..."></textarea>
+        <div class="hint-text">JD keyword matching updates automatically based on this text.</div>
+      </div>
+
+      <div class="form-group full">
+        <div class="match-wrap">
+          <div class="match-top">
+            <div style="font-weight:800">ATS Keyword Match</div>
+            <div class="match-score" id="jd-match-score">0%</div>
+          </div>
+          <div class="match-bar-bg"><div class="match-bar-fill" id="jd-match-bar"></div></div>
+          <div class="small-note" id="jd-missing-text" style="margin-top:8px">Paste JD to see missing keywords.</div>
+          <div class="missing-tags" id="jd-missing-tags"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px">
+      <button class="btn btn-danger" onclick="deleteApp()">Delete</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-app')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveApp()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-net">
+  <div class="modal">
+    <h3 style="margin-bottom:20px" id="net-modal-title">Contact Details</h3>
+    <input type="hidden" id="net-id">
+    <input type="hidden" id="net-followup-edit-id">
+    <div class="form-grid">
+      <div class="form-group"><label>Name *</label><input id="net-name" placeholder="Name"></div>
+      <div class="form-group"><label>Company *</label><input id="net-co" placeholder="Company"></div>
+      <div class="form-group full"><label>Field / Specific Area</label><input id="net-field" placeholder="e.g. Marketing Analytics, Product Ops..."></div>
+      <div class="form-group full"><label>Conversation Notes</label><textarea id="net-notes" placeholder="Key takeaways, referral status, advice given..."></textarea></div>
+      <div class="form-group"><label>Last Contact Date</label><input type="date" id="net-date"></div>
+      <div class="form-group"><label>Next Follow-up</label><input type="date" id="net-next"></div>
+      <div class="form-group">
+        <label>Referral Status</label>
+        <select id="net-referral-status">
+          <option value="Not set">Not set</option>
+          <option value="Can Ask">Can Ask</option>
+          <option value="Asked">Asked</option>
+          <option value="Referred">Referred</option>
+          <option value="Not a fit">Not a fit</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Referral Target</label>
+        <input id="net-referral-target" placeholder="e.g. TikTok Data Analyst Intern">
+      </div>
+      <div class="form-group full">
+        <div class="net-followup-head">
+          <div>
+            <div style="font-weight:800">Referral Draft</div>
+            <div class="hint-text">Generate a ready-to-send referral ask based on this contact and your current pipeline.</div>
+          </div>
+        </div>
+        <textarea id="net-referral-draft" placeholder="AI-generated referral ask or your own draft..."></textarea>
+        <div class="hint-text" id="net-referral-reason" style="margin-top:8px"></div>
+        <div class="net-followup-actions">
+          <button class="mini-btn" type="button" id="net-referral-generate-btn" onclick="generateReferralSuggestion()">Suggest Draft</button>
+          <button class="mini-btn" type="button" onclick="copyReferralDraft()">Copy Draft</button>
+          <button class="mini-btn" type="button" onclick="clearReferralDraft()">Clear Draft</button>
+        </div>
+      </div>
+      <div class="form-group full">
+        <div class="net-followup-head">
+          <div>
+            <div style="font-weight:800">Follow-up Log</div>
+            <div class="hint-text">Track every touchpoint, what you said, and when to follow up next.</div>
+          </div>
+        </div>
+        <div class="net-followup-editor">
+          <div class="net-followup-grid">
+            <input type="date" id="net-followup-date">
+            <select id="net-followup-type">
+              <option value="Coffee Chat">Coffee Chat</option>
+              <option value="Follow-up">Follow-up</option>
+              <option value="Thank You">Thank You</option>
+              <option value="Referral Ask">Referral Ask</option>
+              <option value="Check-in">Check-in</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="date" id="net-followup-next">
+          </div>
+          <textarea id="net-followup-content" placeholder="What happened, what they said, and what you should do next..."></textarea>
+          <div class="net-followup-actions">
+            <button class="mini-btn" type="button" id="net-followup-save-btn" onclick="saveNetFollowUpDraft()">Add Follow-up</button>
+            <button class="mini-btn" type="button" onclick="clearNetFollowUpDraft()">Clear</button>
+          </div>
+        </div>
+        <div id="net-followup-list" class="net-followup-list"></div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px">
+      <button class="btn btn-danger" onclick="deleteContact()">Delete</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-net')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveContact()">Save</button>
+    </div>
+  </div>
+</div>
+<button id="ai-chat-launcher" class="ai-launcher" type="button" aria-controls="ai-chatbox" aria-expanded="false">
+  <span>AI</span>
+  <span class="ai-launcher__dot"></span>
+</button>
+
+<aside id="ai-chatbox" class="ai-chatbox" aria-hidden="true">
+  <div class="ai-chatbox__header">
+    <div>
+      <div class="ai-chatbox__eyebrow">OfferPilot AI</div>
+      <div class="ai-chatbox__title">Career copilot</div>
+    </div>
+    <button id="ai-chat-close" class="ai-icon-btn" type="button" aria-label="Close chat">×</button>
+  </div>
+
+  <div class="ai-chatbox__quick">
+    <button type="button" class="ai-chip" data-prompt="Summarize my pipeline health and biggest risks this week.">Pipeline Risk</button>
+    <button type="button" class="ai-chip" data-prompt="What are my top 3 priorities today based on the tracker?">Top 3 Today</button>
+    <button type="button" class="ai-chip" data-prompt="Draft a short follow-up email for the most urgent application in my tracker.">Draft Follow-up</button>
+  </div>
+
+  <div id="ai-chat-messages" class="ai-chatbox__messages"></div>
+
+  <div class="ai-chatbox__footer">
+    <div id="ai-chat-status" class="ai-chatbox__status">Ready</div>
+
+    <form id="ai-chat-form" class="ai-chatbox__form">
+      <textarea
+        id="ai-chat-input"
+        class="ai-chatbox__input"
+        rows="4"
+        placeholder="Ask about your applications, networking, follow-ups, or next steps..."
+      ></textarea>
+
+      <div class="ai-chatbox__actions">
+        <button id="ai-chat-reset" type="button" class="btn btn-ghost">New Chat</button>
+        <button type="submit" class="btn btn-primary">Send</button>
+      </div>
+    </form>
+  </div>
+</aside>
+<script src="script.js"></script>
+<script src="js/services/api.js"></script>
+<script src="js/features/chat.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

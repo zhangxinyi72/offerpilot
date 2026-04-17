@@ -1,0 +1,59 @@
+<svg width="640" height="640" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="op-surface" x1="116" y1="126" x2="520" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7F5CFF"/>
+      <stop offset="0.42" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#D8B4FE"/>
+    </linearGradient>
+    <linearGradient id="op-surface-soft" x1="174" y1="152" x2="472" y2="486" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EFF6FF" stop-opacity="0.96"/>
+      <stop offset="0.48" stop-color="#8BE9FF" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#C084FC" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="op-plane" x1="200" y1="176" x2="456" y2="436" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8FAFF"/>
+      <stop offset="0.36" stop-color="#8CEBFF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="op-shadow" x1="234" y1="184" x2="420" y2="432" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <filter id="op-glow" x="36" y="36" width="568" height="568" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.45 0"/>
+      <feBlend in="SourceGraphic" mode="screen"/>
+    </filter>
+    <filter id="op-soft-glow" x="70" y="70" width="500" height="500" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <g opacity="0.65" filter="url(#op-soft-glow)">
+    <circle cx="318" cy="320" r="168" fill="#4F46E5"/>
+    <circle cx="400" cy="258" r="104" fill="#22D3EE" fill-opacity="0.55"/>
+    <circle cx="250" cy="392" r="92" fill="#A855F7" fill-opacity="0.5"/>
+  </g>
+
+  <g filter="url(#op-glow)">
+    <path d="M320 92C392 92 447 110 496 144C536 183 548 248 548 320C548 392 530 453 496 496C453 530 392 548 320 548C248 548 187 530 144 496C110 447 92 392 92 320C92 248 104 183 144 144C193 110 248 92 320 92Z" fill="url(#op-surface)" fill-opacity="0.15" stroke="url(#op-surface)" stroke-width="14"/>
+
+    <path d="M170 230C214 176 276 148 352 148C420 148 477 170 520 214" stroke="url(#op-surface-soft)" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+    <path d="M148 278C202 218 272 190 356 190C426 190 486 214 526 254" stroke="url(#op-surface-soft)" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+    <path d="M118 326C184 260 264 230 358 230C430 230 494 252 538 290" stroke="url(#op-surface-soft)" stroke-width="4" stroke-linecap="round" opacity="0.58"/>
+
+    <path d="M470 228C424 188 366 170 296 170C220 170 164 198 126 252" stroke="url(#op-surface-soft)" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+    <path d="M500 384C446 438 374 468 286 468C220 468 166 446 132 406" stroke="url(#op-surface-soft)" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+    <path d="M474 428C426 474 360 496 286 496C228 496 182 480 150 450" stroke="url(#op-surface-soft)" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+    <path d="M166 320L458 168C477 158 496 178 488 198L410 394C402 416 372 418 361 398L323 327L242 290C220 280 220 248 242 238L393 167" fill="url(#op-plane)"/>
+    <path d="M193 314L433 201C445 195 456 208 450 221L389 374C383 386 367 388 360 378L328 328L193 314Z" fill="url(#op-shadow)" fill-opacity="0.48"/>
+    <path d="M242 290L323 327" stroke="#EFF6FF" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+    <path d="M323 327L361 398" stroke="#A5F3FC" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+
+    <circle cx="210" cy="212" r="5" fill="#F5F3FF"/>
+    <circle cx="456" cy="170" r="6" fill="#A5F3FC"/>
+    <circle cx="500" cy="384" r="5" fill="#E9D5FF"/>
+    <circle cx="154" cy="448" r="4" fill="#BAE6FD"/>
+  </g>
+</svg>
