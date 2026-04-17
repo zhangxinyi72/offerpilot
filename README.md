@@ -2,7 +2,9 @@
 
 AI-powered internship search workspace for applications, contacts, follow-ups, interview prep, and workflow insights.
 
-![OfferPilot Brand](assets/offerpilot-logo-reference.png)
+<p align="center">
+  <img src="assets/offerpilot-logo-mark.svg" alt="OfferPilot logo" width="220" />
+</p>
 
 ## Live Demo
 
